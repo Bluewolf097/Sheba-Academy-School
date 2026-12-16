@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover Sheba Academy in 18 Kebele, offering education from KG1–KG3 to Grade 12.">
+  <meta name="theme-color" content="#173b58">
+  <link rel="stylesheet" href="style.css">
+  <title>Sheba Academy | Home</title>
+  <style>
+    :root {
+      --navy: #173b58;
+      --blue: #245b7d;
+      --gold: #e9b85b;
+      --ink: #1c2b36;
+      --muted: #647482;
+      --paper: #f5f8fa;
+      --white: #fff;
+      --radius: 18px;
+      --shadow: 0 14px 36px rgba(20, 48, 68, .11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: Arial, Helvetica, sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); box-shadow: 0 3px 18px rgba(15,40,60,.08); backdrop-filter: blur(10px); }
+    .header-inner { max-width: 1160px; margin: auto; padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { display: flex; align-items: center; gap: 11px; color: var(--navy); font-size: 1.15rem; font-weight: 800; letter-spacing: .2px; }
+    .logo-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; background: var(--navy); color: white; font-weight: 800; }
+    .nav { display: flex; align-items: center; gap: 7px; }
+    .nav a { padding: 9px 13px; border-radius: 9px; color: #435766; font-size: .94rem; font-weight: 700; }
+    .nav a:hover, .nav a.active { color: var(--navy); background: #eaf1f5; }
+    .menu-toggle { display: none; border: 0; background: var(--navy); color: white; border-radius: 9px; padding: 8px 12px; font-size: 1.2rem; cursor: pointer; }
+    .hero { min-height: 590px; display: flex; align-items: center; position: relative; isolation: isolate; color: white; background: var(--navy); overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("images/sheba-academy-building.webp") center 43%/cover no-repeat; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(9,31,48,.91) 0%, rgba(9,31,48,.72) 48%, rgba(9,31,48,.22) 100%); }
+    .hero-content { width: min(1160px, 100%); margin: auto; padding: 85px 24px; }
+    .eyebrow { display: inline-block; margin: 0 0 16px; color: #ffe0a0; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; }
+    h1 { max-width: 720px; margin: 0 0 15px; font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.08; letter-spacing: -1.5px; }
+    .hero .tagline { color: #ffe0a0; font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 700; }
+    .hero-copy { max-width: 610px; color: rgba(255,255,255,.9); font-size: 1.05rem; margin: 15px 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 10px; font-weight: 800; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--gold); color: #263746; }
+    .btn-outline { border: 1px solid rgba(255,255,255,.8); color: white; }
+    .section { padding: 76px 24px; }
+    .container { max-width: 1120px; margin: auto; }
+    .section-heading { text-align: center; max-width: 720px; margin: 0 auto 36px; }
+    .section-heading h2 { color: var(--navy); font-size: clamp(1.8rem, 3vw, 2.45rem); line-height: 1.2; margin: 0 0 12px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: white; padding: 27px; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid #e9eff3; }
+    .card-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: #edf4f8; font-size: 1.45rem; margin-bottom: 16px; }
+    .card h3 { color: var(--navy); margin: 0 0 9px; font-size: 1.16rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .programs { background: white; }
+    .program-card { border-top: 5px solid var(--blue); }
+    .program-card:nth-child(2) { border-top-color: #bd3d43; }
+    .program-card:nth-child(3) { border-top-color: #a5c9a4; }
+    .uniform { display: inline-block; padding: 5px 10px; margin-top: 14px; border-radius: 20px; font-size: .82rem; font-weight: 800; }
+    .uniform-red { background: #f9e6e7; color: #9f3038; }
+    .uniform-green { background: #e8f2e7; color: #426d43; }
+    .gallery-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; align-items: stretch; }
+    .gallery-item { margin: 0; background: white; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .gallery-item img { display: block; width: 100%; height: 390px; object-fit: cover; }
+    .gallery-item figcaption { padding: 15px 18px; color: var(--navy); font-weight: 700; }
+    .cta { background: linear-gradient(125deg, #173b58, #245b7d); color: white; text-align: center; }
+    .cta h2 { color: white; margin: 0 0 10px; font-size: 2rem; }
+    .cta p { color: rgba(255,255,255,.85); max-width: 650px; margin: 0 auto 23px; }
+    .student-footer { padding: 20px 24px; background: #eaf0f4; color: #344b5b; text-align: center; font-size: .94rem; border-top: 1px solid #dce6ec; }
+    .site-footer { background: #102b40; color: rgba(255,255,255,.8); padding: 38px 24px 18px; }
+    .footer-inner { max-width: 1120px; margin: auto; display: flex; justify-content: space-between; gap: 35px; flex-wrap: wrap; }
+    .footer-brand { max-width: 460px; }
+    .site-footer h3, .site-footer h4 { color: white; margin: 0 0 10px; }
+    .site-footer p { margin: 0; }
+    .footer-links { display: grid; align-content: start; gap: 7px; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1120px; margin: 28px auto 0; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.15); text-align: center; font-size: .86rem; }
+    @media (max-width: 760px) {
+      .header-inner { flex-wrap: wrap; }
+      .menu-toggle { display: block; }
+      .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; padding: 5px 0 10px; }
+      .nav.open { display: flex; }
+      .nav a { padding: 11px 13px; }
+      .hero { min-height: 560px; }
+      .hero::after { background: linear-gradient(90deg, rgba(9,31,48,.9), rgba(9,31,48,.56)); }
+      .cards, .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item img { height: 300px; }
+      .section { padding: 58px 19px; }
+      .student-footer { line-height: 2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="Sheba Academy homepage">
+        <span class="logo-icon">SA</span><span>Sheba Academy</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="const n=document.querySelector('.nav'); n.classList.toggle('open'); this.setAttribute('aria-expanded', n.classList.contains('open'))">☰</button>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="academics.html">Academics</a>
+        <a href="admissions.html">Admissions</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Learning • Growth • Achievement</span>
+        <h1>Welcome to Sheba Academy</h1>
+        <p class="tagline">A learning journey from KG to Grade 12</p>
+        <p class="hero-copy">A place to learn, discover, and prepare for the future. Sheba Academy serves students in 18 Kebele, with learning programs from kindergarten through preparatory level.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="admissions.html">Admissions Information</a>
+          <a class="btn btn-outline" href="about.html">Discover Our School</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Welcome to Our School</h2>
+          <p>Sheba Academy provides a continuous educational pathway for learners at different stages of their development.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">📚</div>
+            <h3>A Complete Learning Path</h3>
+            <p>Students can progress from KG1–KG3 to elementary and secondary education through Grade 12.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎓</div>
+            <h3>Distinct School Identity</h3>
+            <p>The school uniforms identify the two main school levels: red sweaters for elementary and light-green sweaters for secondary.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">📍</div>
+            <h3>Our Location</h3>
+            <p>Sheba Academy is located in 18 Kebele and serves learners and families in its community.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section programs">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Our Academic Levels</h2>
+          <p>Three stages make up the academic pathway at Sheba Academy.</p>
+        </div>
+        <div class="cards">
+          <article class="card program-card">
+            <div class="card-icon" aria-hidden="true">🧸</div>
+            <h3>Kindergarten</h3>
+            <p><strong>KG1–KG3</strong></p>
+            <p>An early learning stage that introduces children to school life and builds a foundation for further learning.</p>
+          </article>
+          <article class="card program-card">
+            <div class="card-icon" aria-hidden="true">📖</div>
+            <h3>Elementary School</h3>
+            <p><strong>Grades 1–8</strong></p>
+            <p>The elementary level develops students’ foundational knowledge and skills across their school subjects.</p>
+            <span class="uniform uniform-red">Red sweater uniform</span>
+          </article>
+          <article class="card program-card">
+            <div class="card-icon" aria-hidden="true">🏫</div>
+            <h3>Secondary School</h3>
+            <p><strong>Grades 9–12</strong></p>
+            <p>The secondary level includes preparatory education and helps students continue toward their future studies.</p>
+            <span class="uniform uniform-green">Light-green sweater uniform</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Sheba Academy in Pictures</h2>
+          <p>A look at the school building and its surrounding campus.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="images/sheba-academy-building.webp" alt="Sheba Academy main building viewed from the street" loading="lazy">
+            <figcaption>The Sheba Academy building</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="images/sheba-academy-campus.webp" alt="Sheba Academy campus and front boundary wall" loading="lazy">
+            <figcaption>The school campus and entrance</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container">
+        <h2>Build the Future Through Learning</h2>
+        <p>Explore the academic levels offered at Sheba Academy and learn more about the school in 18 Kebele.</p>
+        <a class="btn btn-primary" href="contact.html">Contact the School</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="student-footer">
+    <strong>Student Project:</strong> Rakeb Amanuel
+    &nbsp; | &nbsp; <strong>Student ID:</strong> UGR/195786/17
+    &nbsp; | &nbsp; <strong>Section:</strong> One
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <h3>Sheba Academy</h3>
+        <p>Education from KG1–KG3 through elementary and secondary levels up to Grade 12. Located in 18 Kebele.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <a href="about.html">About</a>
+        <a href="academics.html">Academics</a>
+        <a href="admissions.html">Admissions</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-links">
+        <h4>Academic Levels</h4>
+        <a href="academics.html">Kindergarten (KG1–KG3)</a>
+        <a href="academics.html">Elementary (Grades 1–8)</a>
+        <a href="academics.html">Secondary (Grades 9–12)</a>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Sheba Academy. Student website project.</div>
+  </footer>
+</body>
+</html>
